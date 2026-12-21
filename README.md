@@ -1,6 +1,6 @@
 # DLMS APDU Tool
 
-A desktop application, command-line utility, and Python library for **DLMS/COSEM Security Suite 0** operations, supporting authenticated APDU encryption/decryption and HLS-GMAC authentication.
+A desktop application for **DLMS/COSEM Security Suite 0** operations, supporting authenticated APDU encryption/decryption and HLS-GMAC authentication.
 
 The included test vectors follow the **DLMS UA Green Book, Eighth Edition (Corrected)**, Tables 40 and 43.
 
@@ -11,7 +11,6 @@ The included test vectors follow the **DLMS UA Green Book, Eighth Edition (Corre
 - **Modern Desktop UI**: Built with PySide6 and styled with Material themes via `qt-material`.
 - **Flexible Input Parsing**: Automatically ignores spaces, line breaks, colons (`:`), and hyphens (`-`) in hexadecimal inputs.
 - **Built-in Test Vectors**: Quickly populate fields with official Green Book examples.
-- **CLI & Python API**: Scriptable command-line interface (`dlmscli`) and clean programmatic API for automation and testing.
 
 ## Requirements
 
@@ -55,53 +54,6 @@ Shared fields include the **System Title** (8 bytes), **Frame Counter** (4 bytes
 - Select **View → Theme** to switch the Material theme.
 
 Whitespace, newlines, `:`, and `-` characters in pasted hexadecimal strings are ignored automatically.
-
-### Command-Line Interface
-
-All inputs and outputs are raw hexadecimal strings (no labels).
-
-```text
-dlmscli key
-dlmscli encrypt <system_title> <frame_counter> <encryption_key> <authentication_key> <apdu>
-dlmscli decrypt <system_title> <frame_counter> <encryption_key> <authentication_key> <ciphertext_and_tag>
-dlmscli auth <system_title> <frame_counter> <encryption_key> <authentication_key> <challenge>
-dlmscli verify-auth <system_title> <frame_counter> <encryption_key> <authentication_key> <challenge> <tag>
-```
-
-Options:
-
-- `encrypt` and `decrypt` accept `--infile` in place of the final positional argument.
-- `encrypt`, `decrypt`, and `auth` accept `--outfile` to write the output to a file.
-- Input and output files contain plain hexadecimal text.
-- `verify-auth` prints `valid` (exit code `0`) or `invalid` (exit code `1`).
-
-#### Example (Green Book Table 40)
-
-```sh
-python -m dlms_apdu_tool.cli encrypt 4D4D4D0000BC614E 01234567 000102030405060708090A0B0C0D0E0F D0D1D2D3D4D5D6D7D8D9DADBDCDDDEDF C0010000080000010000FF0200
-```
-
-Expected output:
-
-```text
-411312ff935a47566827c467bc7d825c3be4a77c3fcc056b6b
-```
-
-### Python API
-
-```python
-from dlms_apdu_tool.crypto import (
-    encrypt_apdu,
-    decrypt_apdu,
-    auth_apdu,
-    verify_auth_apdu,
-)
-```
-
-- All functions accept hexadecimal strings and return lowercase hexadecimal output.
-- Malformed inputs raise `TypeError` or `ValueError`.
-- Invalid decryption tags raise `cryptography.exceptions.InvalidTag`.
-- `verify_auth_apdu` returns `True` if the tag matches, or `False` if it is well-formed but invalid.
 
 ## Security Considerations
 

@@ -1,4 +1,4 @@
-"""DLMS/COSEM cryptographic primitives for security suite 0."""
+"""Internal DLMS/COSEM cryptographic primitives for security suite 0."""
 
 from string import hexdigits
 

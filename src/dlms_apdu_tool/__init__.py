@@ -1,4 +1,4 @@
-"""DLMS/COSEM security suite 0 tools."""
+"""DLMS/COSEM security suite 0 graphical application."""
 
 __version__ = "0.1.0"
 

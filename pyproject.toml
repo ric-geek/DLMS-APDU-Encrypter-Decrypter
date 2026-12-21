@@ -1,7 +1,7 @@
 [project]
 name = "dlms-apdu-tool"
 version = "0.1.0"
-description = "DLMS/COSEM security suite 0 encryption and HLS-GMAC, with a PySide6 interface"
+description = "DLMS/COSEM security suite 0 encryption and HLS-GMAC desktop application"
 authors = [
     { name = "Riccardo", email = "riccardo.casaro@asrmicro.com" }
 ]
@@ -16,7 +16,6 @@ dependencies = [
 
 [project.scripts]
 dlms-apdu-tool = "dlms_apdu_tool:main"
-dlmscli = "dlms_apdu_tool.cli:main"
 
 [tool.uv]
 python-preference = "only-system"

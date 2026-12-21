@@ -1,11 +1,8 @@
-import contextlib
-import io
 import unittest
 
 from cryptography.exceptions import InvalidTag
 
-from dlms_apdu_tool.cli import main
-from dlms_apdu_tool.crypto import auth_apdu, decrypt_apdu, encrypt_apdu, verify_auth_apdu
+from dlms_apdu_tool._crypto import auth_apdu, decrypt_apdu, encrypt_apdu, verify_auth_apdu
 
 
 class GreenBookVectors(unittest.TestCase):
@@ -92,53 +89,6 @@ class GreenBookVectors(unittest.TestCase):
 
         with self.assertRaises(InvalidTag):
             decrypt_apdu(system_title, counter, self.EK, self.AK, tampered)
-
-
-class CliTests(unittest.TestCase):
-    def test_encrypt_prints_green_book_vector(self):
-        stdout = io.StringIO()
-        with contextlib.redirect_stdout(stdout):
-            code = main(
-                [
-                    "encrypt",
-                    "4D4D4D0000BC614E",
-                    "01234567",
-                    "000102030405060708090A0B0C0D0E0F",
-                    "D0D1D2D3D4D5D6D7D8D9DADBDCDDDEDF",
-                    "C0010000080000010000FF0200",
-                ]
-            )
-
-        self.assertEqual(code, 0)
-        self.assertEqual(stdout.getvalue().strip().upper(), "411312FF935A47566827C467BC7D825C3BE4A77C3FCC056B6B")
-
-    def test_verify_auth_rejects_a_bad_tag(self):
-        stdout = io.StringIO()
-        with contextlib.redirect_stdout(stdout):
-            code = main(
-                [
-                    "verify-auth",
-                    "4D4D4D0000000001",
-                    "00000001",
-                    "000102030405060708090A0B0C0D0E0F",
-                    "D0D1D2D3D4D5D6D7D8D9DADBDCDDDEDF",
-                    "503677524A323146",
-                    "1A52FE7DD3E72748973C1E20",
-                ]
-            )
-
-        self.assertEqual(code, 1)
-        self.assertEqual(stdout.getvalue().strip(), "invalid")
-
-    def test_key_prints_32_hex_digits(self):
-        stdout = io.StringIO()
-        with contextlib.redirect_stdout(stdout):
-            code = main(["key"])
-
-        key = stdout.getvalue().strip()
-        self.assertEqual(code, 0)
-        self.assertEqual(len(key), 32)
-        int(key, 16)
 
 
 if __name__ == "__main__":

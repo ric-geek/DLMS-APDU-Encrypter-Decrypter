@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
 )
 from qt_material import apply_stylesheet
 
-from dlms_apdu_tool.crypto import auth_apdu, decrypt_apdu, encrypt_apdu, verify_auth_apdu
+from dlms_apdu_tool._crypto import auth_apdu, decrypt_apdu, encrypt_apdu, verify_auth_apdu
 
 GREEN_BOOK_ENCRYPT = {
     "system_title": "4D4D4D0000BC614E",
