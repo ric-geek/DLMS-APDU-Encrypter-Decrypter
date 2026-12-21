@@ -42,7 +42,7 @@ python -m dlms_apdu_tool
 
 (Or run the installed entry point `dlms-apdu-tool`.)
 
-Windows executables are published on the [GitHub Releases page](https://github.com/ric-geek/DLMS-APDU-Encrypter-Decrypter/releases). Pushing a version tag such as `v1.0.0` runs the Windows build and attaches `DLMS-APDU-Tool.exe` to that release.
+Windows executables are published on the [GitHub Releases page](https://github.com/ric-geek/DLMS-APDU-Encrypter-Decrypter/releases).
 
 The interface is organized into two tabs:
 
