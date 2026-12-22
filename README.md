@@ -1,5 +1,7 @@
 # DLMS APDU Tool
 
+[![GitHub Release Downloads](https://img.shields.io/github/downloads/ric-geek/DLMS-APDU-Encrypter-Decrypter/total)](https://github.com/ric-geek/DLMS-APDU-Encrypter-Decrypter/releases)
+
 A desktop application for **DLMS/COSEM Security Suite 0** operations, supporting authenticated APDU encryption/decryption and HLS-GMAC authentication.
 
 The included test vectors follow the **DLMS UA Green Book, Eighth Edition (Corrected)**, Tables 40 and 43.
